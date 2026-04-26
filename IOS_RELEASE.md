@@ -93,10 +93,10 @@ App Store Connect 有專屬的「App Privacy」問卷，逐題誠實回答：
 
 ### 2.6 隱私權連結
 **必填欄位 — Apple 強制要求 URL**。把 [`PRIVACY.md`](PRIVACY.md) 部署到任意公開網址（建議 GitHub Pages）：
-- `https://kevinlin.github.io/taiwan-arts-events/privacy/`
+- `https://kevinlin49361128-stack.github.io/taiwan-arts-events/privacy.html`
 
 或直接 link 到 GitHub raw markdown：
-- `https://github.com/kevinlin/taiwan-arts-events/blob/main/PRIVACY.md`
+- `https://github.com/kevinlin49361128-stack/taiwan-arts-events/blob/main/PRIVACY.md`
 
 ### 2.7 App Tracking Transparency (ATT)
 本 APP **不需要** ATT 彈窗（沒做任何跨 app 追蹤），不用 import `AppTrackingTransparency` framework。
