@@ -1,0 +1,184 @@
+/* === Event Marker (divIcon 內容) ===
+   --marker-color 由 inline style 帶入（每個 category 不同）
+   wrapper 是 Leaflet 包的 div，用 .event-marker-wrapper className
+*/
+
+.event-marker-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.event-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--marker-radius, 50%);
+  background: var(--surface);
+  border: 2px solid var(--marker-color, var(--accent));
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.25),
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    0 0 10px var(--marker-color, var(--accent));
+  color: var(--marker-color, var(--accent));
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-radius 300ms ease;
+}
+
+/* Bauhaus 主題 marker：直角方形 + 厚黑邊 */
+[data-theme='bauhaus'] .event-marker {
+  border-width: 2px;
+  border-color: #0e0e0e;
+  background: var(--marker-color, var(--accent));
+  color: #0e0e0e;
+  box-shadow: 2px 2px 0 #0e0e0e;
+}
+
+/* Vienna Secession 主題 marker：八角形（用 clip-path） */
+[data-theme='secession'] .event-marker {
+  clip-path: polygon(
+    30% 0%, 70% 0%, 100% 30%, 100% 70%,
+    70% 100%, 30% 100%, 0% 70%, 0% 30%
+  );
+  border-radius: 0;
+  background: var(--surface);
+}
+
+/* Gallery 主題 marker：扁平、無陰影、純色 dot */
+[data-theme='gallery'] .event-marker {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  background: var(--marker-color, var(--accent));
+  color: #fff;
+  border-color: #fff;
+}
+
+.event-marker:hover {
+  transform: scale(1.2);
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.3),
+    0 6px 14px rgba(0, 0, 0, 0.5),
+    0 0 18px var(--marker-color, var(--accent));
+  z-index: 1000 !important;
+}
+
+.event-marker--md {
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  border-width: 2.5px;
+}
+
+.event-marker--lg {
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  border-width: 3px;
+}
+
+.event-marker__dot {
+  font-weight: bold;
+  pointer-events: none;
+  user-select: none;
+}
+
+.event-marker__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--marker-color, var(--accent));
+  color: var(--bg);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  letter-spacing: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* 「正在進行中」活動的脈動光環 */
+.event-marker__pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid var(--marker-color, var(--accent));
+  pointer-events: none;
+  animation: marker-pulse 1.6s ease-out infinite;
+}
+
+@keyframes marker-pulse {
+  0% { transform: scale(0.95); opacity: 0.85; }
+  70% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.event-marker--live {
+  z-index: 999 !important;
+}
+
+/* === Hover tooltip (Leaflet 包裝） === */
+.leaflet-tooltip.venue-tooltip-wrapper {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text) !important;
+  padding: 0.625rem 0.875rem !important;
+  font-family: var(--font-ui) !important;
+  box-shadow: var(--shadow-elevated) !important;
+  max-width: 260px;
+}
+
+.leaflet-tooltip.venue-tooltip-wrapper::before {
+  border-top-color: var(--border-strong) !important;
+}
+
+.venue-tooltip strong {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.venue-tooltip .vt__count {
+  margin-left: 0.5em;
+  font-size: 10px;
+  color: var(--text-subtle);
+  letter-spacing: 0.1em;
+}
+
+.venue-tooltip ul {
+  list-style: none;
+  margin: 0.375rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.venue-tooltip ul li {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.venue-tooltip .vt__more {
+  margin-top: 0.25rem;
+  font-size: 10px;
+  color: var(--text-subtle);
+  letter-spacing: 0.05em;
+  text-align: right;
+}

@@ -1,0 +1,134 @@
+.sidebar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar__header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sidebar__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar__placeholder {
+  text-align: center;
+  padding: 1.5rem 0;
+  color: var(--text-subtle);
+  font-size: 12px;
+  font-family: var(--font-ui);
+  border-top: 1px solid var(--border);
+}
+
+.sidebar__placeholder-hint {
+  margin: 0;
+  letter-spacing: 0.05em;
+}
+
+.sidebar__footer {
+  padding: 0.625rem 1.25rem 0.75rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface-elevated);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.sidebar__footer-stats strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 14px;
+  margin: 0 0.15em;
+}
+
+.sidebar__footer-attribution {
+  margin-top: 0.375rem;
+  padding-top: 0.375rem;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--text-subtle);
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+}
+
+.sidebar__footer-attribution a {
+  color: var(--text-muted);
+}
+
+.sidebar__footer-attribution a:hover {
+  color: var(--accent);
+}
+
+.sidebar__footer-legal {
+  margin-top: 0.375rem;
+  padding-top: 0.375rem;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--text-subtle);
+  letter-spacing: 0.05em;
+}
+
+.sidebar__footer-legal a,
+.sidebar__footer-link {
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.sidebar__footer-legal a:hover,
+.sidebar__footer-link:hover {
+  color: var(--accent);
+}
+
+.sidebar__footer-no-tracking {
+  color: var(--accent-secondary);
+  font-style: italic;
+}
+
+/* === Empty / Error / Loading 狀態 === */
+.sidebar__state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+}
+
+.sidebar__state-icon {
+  font-size: 36px;
+  margin-bottom: 0.5rem;
+  opacity: 0.5;
+}
+
+.sidebar__state-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.sidebar__state-msg {
+  font-size: 12px;
+  color: var(--text-subtle);
+  letter-spacing: 0.02em;
+}
+
+.sidebar__state--error .sidebar__state-icon {
+  color: var(--accent-secondary);
+}

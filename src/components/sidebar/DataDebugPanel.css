@@ -1,0 +1,131 @@
+.debug-panel {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.debug-panel__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.debug-panel__label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.debug-panel__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.debug-panel__value button {
+  padding: 0.125rem 0.5rem;
+  font-size: 12px;
+}
+
+.debug-panel__categories {
+  margin-top: 0.5rem;
+}
+
+.debug-panel__cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.debug-panel__cat {
+  font-size: 12px;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-subtle);
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+
+.debug-panel__cat:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+.debug-panel__cat--active {
+  background: rgba(201, 160, 98, 0.1);
+}
+
+.debug-panel__divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1rem 0;
+}
+
+.debug-panel__loading {
+  padding: 1rem 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.debug-panel__stat {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.debug-panel__stat strong {
+  color: var(--accent);
+  font-size: 18px;
+  font-family: var(--font-display);
+  margin: 0 0.15em;
+}
+
+.debug-panel__cat-counts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.debug-panel__cat-counts li {
+  white-space: nowrap;
+}
+
+.debug-panel__samples {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.debug-panel__samples li {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 0.625rem;
+}
+
+.debug-panel__sample-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.debug-panel__sample-meta {
+  font-size: 11px;
+  color: var(--text-subtle);
+  margin-top: 0.125rem;
+}

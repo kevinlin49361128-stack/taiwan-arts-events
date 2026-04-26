@@ -1,0 +1,197 @@
+/* ============================================================
+   主題 CSS Variables — 4 套，依 <html data-theme="X"> 切換
+   ============================================================ */
+
+/* === Concert Hall (預設) === */
+:root,
+[data-theme='concert'] {
+  --bg: #1b1410;
+  --surface: #2a1f18;
+  --surface-elevated: #352721;
+
+  --text: #f4ecd8;
+  --text-muted: #b8a580;
+  --text-subtle: #8a7560;
+
+  --accent: #c9a062;
+  --accent-strong: #e0b870;
+  --accent-secondary: #7b1f1f;
+
+  --border: #3d2e22;
+  --border-strong: #c9a062;
+
+  --font-display: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+  --font-body: 'EB Garamond', 'Noto Serif TC', Georgia, serif;
+  --font-ui: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-glow: 0 4px 20px rgba(201, 160, 98, 0.15);
+  --shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.4);
+
+  --sidebar-width: clamp(280px, 30vw, 380px);
+  --toolbar-height: 56px;
+
+  /* Marker 形狀（CSS clip-path / border-radius 用） */
+  --marker-radius: 50%;
+}
+
+/* === Gallery White (美術館白盒) === */
+[data-theme='gallery'] {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-elevated: #f5f5f0;
+
+  --text: #1a1a1a;
+  --text-muted: #6b6b6b;
+  --text-subtle: #9a9a9a;
+
+  --accent: #d24527;
+  --accent-strong: #b53819;
+  --accent-secondary: #5a5a5a;
+
+  --border: #e5e5e2;
+  --border-strong: #1a1a1a;
+
+  --font-display: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --shadow-glow: 0 1px 0 rgba(0, 0, 0, 0.04);
+  --shadow-elevated: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+  --marker-radius: 50%;
+}
+
+/* === Bauhaus (構成) === */
+[data-theme='bauhaus'] {
+  --bg: #f2ede5;
+  --surface: #ffffff;
+  --surface-elevated: #fcfaf3;
+
+  --text: #0e0e0e;
+  --text-muted: #5a5a5a;
+  --text-subtle: #8a8a8a;
+
+  --accent: #e63946;
+  --accent-strong: #c2293a;
+  --accent-secondary: #1f4e79;
+
+  --border: #0e0e0e;
+  --border-strong: #0e0e0e;
+
+  --font-display: 'Futura PT', 'Futura', 'Inter', 'Noto Sans TC Bold', sans-serif;
+  --font-body: 'Inter', 'Noto Sans TC', sans-serif;
+  --font-ui: 'Inter', 'Noto Sans TC', sans-serif;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --shadow-glow: 4px 4px 0 #0e0e0e;
+  --shadow-elevated: 6px 6px 0 #0e0e0e;
+
+  --marker-radius: 0%;
+}
+
+/* === Vienna Secession (分離派) === */
+[data-theme='secession'] {
+  --bg: #ede4d3;
+  /* Klimt 金色幾何 wallpaper — SVG inline pattern，opacity 8% 隱約浮動 */
+  --surface:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><g fill='%23c9a227' opacity='0.08'><circle cx='10' cy='10' r='4'/><circle cx='10' cy='10' r='1.5' fill='%23ede4d3'/><rect x='32' y='32' width='8' height='8'/><rect x='34' y='34' width='4' height='4' fill='%23ede4d3'/><circle cx='60' cy='60' r='3'/><circle cx='60' cy='60' r='1' fill='%23ede4d3'/><path d='M 60 10 q 5 5 0 10 q -5 5 0 10' stroke='%23c9a227' fill='none' stroke-width='1.5'/><path d='M 10 60 q 5 -5 10 0 q 5 5 10 0' stroke='%23c9a227' fill='none' stroke-width='1.5'/></g></svg>") repeat,
+    #ffffff;
+  --surface-elevated: #fbf6e8;
+
+  --text: #0a0a0a;
+  --text-muted: #5a5240;
+  --text-subtle: #8a7c5a;
+
+  --accent: #c9a227;
+  --accent-strong: #a8851a;
+  --accent-secondary: #3f6b5c;
+
+  --border: #d4c79c;
+  --border-strong: #c9a227;
+
+  --font-display: 'Cinzel', 'Noto Serif TC', Georgia, serif;
+  --font-body: 'Crimson Pro', 'Noto Serif TC', Georgia, serif;
+  --font-ui: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --shadow-glow: 0 0 0 2px rgba(201, 162, 39, 0.15);
+  --shadow-elevated: 0 6px 24px rgba(168, 133, 26, 0.25);
+
+  /* 八角形：CSS clip-path 在 marker 處用 */
+  --marker-radius: 12%;
+}
+
+/* === Reset === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: var(--radius-md);
+  padding: 0.5em 1em;
+  font-size: 14px;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+button:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-strong);
+}
