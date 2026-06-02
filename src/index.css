@@ -140,6 +140,7 @@ body,
   height: 100%;
   margin: 0;
   padding: 0;
+  overflow: hidden; /* 防止整個 App 跟著捲動 */
 }
 
 body {

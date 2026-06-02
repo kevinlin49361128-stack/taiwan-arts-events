@@ -94,6 +94,8 @@ export default {
     original_chinese: '原文為中文',
     spotify_search: '在 Spotify 搜尋相關曲目',
     youtube_search: '在 YouTube 搜尋影音',
+    share: '分享',
+    share_copied: '已複製連結',
   },
   export: {
     title: '加入個人行事曆',

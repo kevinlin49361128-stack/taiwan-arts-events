@@ -94,6 +94,8 @@ export default {
     original_chinese: '原文は中国語',
     spotify_search: 'Spotify で関連曲を検索',
     youtube_search: 'YouTube で動画を検索',
+    share: 'シェア',
+    share_copied: 'リンクをコピーしました',
   },
   export: {
     title: '個人カレンダーに追加',

@@ -3,8 +3,14 @@
 .app {
   display: flex;
   flex-direction: row;
-  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
+  /* iOS safe area insets (status bar top, home indicator bottom) */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  box-sizing: border-box;
 }
 
 .app__map {
@@ -13,6 +19,11 @@
   background: var(--surface);
   min-width: 0;
   min-height: 0;
+}
+
+/* 關閉地圖按鈕：桌機版不顯示 */
+.app__map-close {
+  display: none;
 }
 
 .app__sidebar {
@@ -31,23 +42,61 @@
   }
 }
 
-/* === Mobile (≤ 768px)：垂直堆疊 === */
+/* === Mobile (≤ 768px)：地圖改為全螢幕彈出 overlay === */
 @media (max-width: 768px) {
   .app {
     flex-direction: column;
+    /* 手機版不需要 safe-area padding（地圖 overlay 自己處理）*/
   }
 
+  /* 地圖：預設隱藏在畫面下方，打開時 slide-up 全屏覆蓋 */
   .app__map {
-    flex: 0 0 45vh;
-    min-height: 280px;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    /* 確保地圖仍在背景渲染（Leaflet 需要 DOM 存在） */
+    flex: none;
+    width: 100%;
+    height: 100%;
   }
 
+  /* 打開狀態：地圖滑入全屏 */
+  .app--map-open .app__map {
+    transform: translateY(0);
+  }
+
+  /* 關閉地圖按鈕：左下角，避開頂部工具列 */
+  .app__map-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    bottom: calc(env(safe-area-inset-bottom) + 16px);
+    left: 16px;
+    z-index: 301;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    line-height: 1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Sidebar：預設全屏，不需上邊框（地圖不再壓在上方） */
   .app__sidebar {
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    min-height: 0;
     width: 100%;
     border-left: none;
-    border-top: 1px solid var(--border-strong);
-    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+    border-top: none;
   }
 
   /* Sidebar header 在小螢幕排列：title 左 / tools 換行靠右 */
@@ -101,7 +150,7 @@
     font-size: 12px;
   }
 
-  /* EventDetail dialog 全屏（手機沒有 backdrop click 操作習慣，但留著也行） */
+  /* EventDetail dialog 全屏 */
   .event-detail__backdrop {
     padding: 0.5rem;
   }

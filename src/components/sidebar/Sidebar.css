@@ -3,6 +3,35 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  min-height: 0; /* prevents flex overflow on mobile */
+}
+
+/* ── 地圖按鈕（手機版 header 內） ── */
+.sidebar__map-btn {
+  display: none; /* 桌機不顯示（桌機地圖永遠可見） */
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.25rem 0.4rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+@media (max-width: 768px) {
+  .sidebar__map-btn {
+    display: inline-flex;
+  }
+}
+
+.sidebar__map-btn:hover,
+.sidebar__map-btn:active {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .sidebar__header-tools {
@@ -13,7 +42,11 @@
 
 .sidebar__body {
   flex: 1;
+  min-height: 0; /* critical: allows overflow-y: auto to work inside flex column */
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;       /* 防止捲動漏到外層 */
+  -webkit-overflow-scrolling: touch;  /* iOS 慣性捲動 */
   padding: 1rem 1.25rem;
   display: flex;
   flex-direction: column;
@@ -35,8 +68,9 @@
 }
 
 .sidebar__footer {
-  padding: 0.625rem 1.25rem 0.75rem;
+  padding: 0.625rem 0 0.75rem;  /* 左右 padding 由 sidebar__body 提供 */
   border-top: 1px solid var(--border);
+  margin-top: auto;              /* 推到內容最底部 */
   font-family: var(--font-ui);
   font-size: 12px;
   color: var(--text-muted);

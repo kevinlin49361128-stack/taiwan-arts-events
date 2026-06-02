@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useEventDetail } from '../../store/eventDetail';
 import { useFavorites } from '../../store/favorites';
@@ -60,6 +60,37 @@ export function EventDetailDialog() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [event, close]);
+
+  const [shareLabel, setShareLabel] = useState<string | null>(null);
+  const shareTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleShare = async () => {
+    const url = event?.officialUrl || event?.ticketUrl || window.location.href;
+    const text = event
+      ? `${event.title} — ${formatDateRange(event.startDate, event.endDate, event.isMultiDay)}${event.venue.name ? ` @ ${event.venue.name}` : ''}`
+      : '';
+    const shareData = { title: event?.title ?? '', text, url };
+
+    try {
+      if (navigator.share && navigator.canShare?.(shareData)) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch (e) {
+      // 使用者取消分享不算錯誤
+      if ((e as DOMException)?.name === 'AbortError') return;
+    }
+
+    // Fallback：複製到剪貼簿
+    try {
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+    } catch {
+      // 極少數瀏覽器不支援 clipboard API，靜默失敗
+    }
+    if (shareTimerRef.current) clearTimeout(shareTimerRef.current);
+    setShareLabel(t('detail.share_copied'));
+    shareTimerRef.current = setTimeout(() => setShareLabel(null), 2000);
+  };
 
   if (!event) return null;
 
@@ -337,6 +368,13 @@ export function EventDetailDialog() {
               onClick={() => requestExport(event)}
             >
               ➕ {t('card.add_to_calendar')}
+            </button>
+            <button
+              type="button"
+              className="event-detail__action"
+              onClick={handleShare}
+            >
+              ↑ {shareLabel ?? t('detail.share')}
             </button>
             {hasGeo && (
               <a

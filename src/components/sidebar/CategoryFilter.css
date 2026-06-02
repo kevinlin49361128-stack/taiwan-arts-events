@@ -6,6 +6,21 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* Mobile: single-row horizontal scroll to save vertical space */
+@media (max-width: 768px) {
+  .category-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 0.875rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .category-filter::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .category-chip {
   display: inline-flex;
   align-items: center;
@@ -20,6 +35,8 @@
   cursor: pointer;
   transition: all 200ms ease;
   letter-spacing: 0.02em;
+  flex-shrink: 0; /* prevent chips from being squeezed */
+  white-space: nowrap;
 }
 
 .category-chip:hover {
