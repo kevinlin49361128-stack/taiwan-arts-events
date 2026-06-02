@@ -94,6 +94,8 @@ export default {
     original_chinese: 'Original in Chinese',
     spotify_search: 'Find related tracks on Spotify',
     youtube_search: 'Search videos on YouTube',
+    share: 'Share',
+    share_copied: 'Link copied',
   },
   export: {
     title: 'Add to personal calendar',
